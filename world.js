@@ -447,15 +447,15 @@ const easeOutQ=t=>1-Math.pow(1-t,3);
 
 /* ---------- title, slots, options, controls, story ---------- */
 const TI={sel:0,t:0};
-function updTitle(dt,IN){const I=IN.M;TI.t+=dt;const o=5;titleCode(I);if(I.up){TI.sel=(TI.sel+o-1)%o;sfx('move');}if(I.down){TI.sel=(TI.sel+1)%o;sfx('move');}
-  if(I.ok){sfx('select');if(TI.sel===0){scene='slots';SL.sel=slot;SL.del=false;}else if(TI.sel===1){if(typeof openOnline==='function')openOnline();}else if(TI.sel===2)openOptions('title');else if(TI.sel===3)openLogros('title');else{scene='credits';CR.t=0;}}}
+function updTitle(dt,IN){const I=IN.M;TI.t+=dt;const o=6;titleCode(I);if(I.up){TI.sel=(TI.sel+o-1)%o;sfx('move');}if(I.down){TI.sel=(TI.sel+1)%o;sfx('move');}
+  if(I.ok){sfx('select');if(TI.sel===0){scene='slots';SL.sel=slot;SL.del=false;}else if(TI.sel===1){if(typeof openOnline==='function')openOnline();}else if(TI.sel===2)openOptions('title');else if(TI.sel===3)openLogros('title');else if(TI.sel===4){if(typeof openTrofeos==='function')openTrofeos('title');}else{scene='credits';CR.t=0;}}}
 function drawTitle(){const ox=(Math.sin(TI.t*.08)*.5+.5)*(WORLDS[1].W-W);ctx.drawImage(mapBG(1),ox,250,W,H,0,0,W,H);ctx.fillStyle='rgba(20,13,8,.5)';ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(W/2,H/2);ctx.rotate(TI.t*.15);for(let i=0;i<18;i++){ctx.rotate(TAU/18);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(700,-60);ctx.lineTo(700,60);ctx.closePath();ctx.fillStyle=i%2?'rgba(242,193,78,.10)':'rgba(239,224,191,.05)';ctx.fill();}ctx.restore();
   for(let i=0;i<14;i++){const x=(i*97+TI.t*30*(1+i%3))%(W+40)-20,y=H-((TI.t*40*(1+i%2)+i*53)%(H+40));ctx.globalAlpha=.5;txt(i%3?'♪':'★',x,y,16+i%3*6,i%3?C.paper:C.gold,null);ctx.globalAlpha=1;}
   const bob=Math.sin(TI.t*2)*4;ctx.save();ctx.translate(0,bob);card(W/2-330,50,660,420);rr(W/2-318,62,636,396,4,null,2);
   {const D=(k)=>Math.abs(Math.sin(TI.t*4.2+k))*12,S=(k)=>Math.sin(TI.t*2.1+k)>0?1:-1;drawHero({x:W/2-268,y:330-D(0),char:'chispa',face:S(0),anim:TI.t*2,aimX:.7*S(0),aimY:-.7,scale:1.1,air:D(0)>3,vy:-200,flash:Math.floor(TI.t*3)%2===0});drawHero({x:W/2-140,y:330-D(2),char:'velita',face:-S(2),anim:TI.t*2+2,aimX:-.7*S(2),aimY:-.7,scale:1.1,air:D(2)>3,vy:-200,flash:Math.floor(TI.t*3+2)%2===0});drawHero({x:W/2-204,y:322-D(1),char:'cerilla',face:-S(1),anim:TI.t*2+1,aimX:-.7*S(1),aimY:-.7,scale:1.25,air:D(1)>3,vy:-200,flash:Math.floor(TI.t*3+1)%2===0});}
   txt('CHISPA',W/2+70,118,64,C.brass);txt('y Cerilla',W/2+70,166,32,C.rust,null);btxt('¡y Velita!',W/2+180,186,15,'#7d5aa6','center',900);btxt('contra el Rey Apagón',W/2+70,204,18,C.ink,'center',800);
-  ['Jugar','En línea','Opciones','Logros','Créditos'].forEach((o,i)=>{const on=i===TI.sel,y=246+i*32;if(on)rr(W/2-60,y-15,260,30,8,C.brass,3);txt(o,W/2+70,y,21,on?C.ink:C.rustD,null);if(i===1)btxt('¡SIN LAG!',W/2+172,y-9,11,C.rust,'center',900);});if(TI.msgT>0){TI.msgT-=1/60;txt(TI.msg,W/2,500,22,C.gold,C.ink);}
+  ['Jugar','En línea','Opciones','Logros','Trofeos','Créditos'].forEach((o,i)=>{const on=i===TI.sel,y=240+i*29;if(on)rr(W/2-60,y-15,260,30,8,C.brass,3);txt(o,W/2+70,y,21,on?C.ink:C.rustD,null);if(i===1)btxt('¡SIN LAG!',W/2+172,y-9,11,C.rust,'center',900);});if(TI.msgT>0){TI.msgT-=1/60;txt(TI.msg,W/2,500,22,C.gold,C.ink);}
   btxt(`${cfg.players>=2?cfg.players+' jugadores':'1 jugador'} · cambia esto en Opciones`,W/2+70,412,14,C.ink,'center',700);ctx.restore();}
 
 const SL={sel:0,del:false};
@@ -487,7 +487,7 @@ function updOptions(dt,IN){const I=IN.M,n=OP_ROWS.length;if(I.up){OP.sel=(OP.sel
     saveCfg();sfx('move');}}
 function bar(x,y,v){for(let i=0;i<10;i++)rr(x+i*16,y-9,12,18,2,i<Math.round(v*10)?C.brass:'rgba(20,13,8,.2)',2);}
 function drawOptions(){ctx.fillStyle='#2b1d14';ctx.fillRect(0,0,W,H);card(W/2-330,30,660,470);txt('OPCIONES',W/2,70,40,C.brass);
-  const lab={players:'Jugadores',char:'Personaje del Jugador 1',diff:'Dificultad',music:'Música (volumen)',pack:'Estilo de música',sfx:'Efectos de sonido',shake:'Temblor de pantalla',grain:'Grano de película',filtro:'Filtro de película',locutor:'Locutor',quality:'Calidad gráfica',controls:'Controles y teclas…',back:'Volver',mymusic:'Usar mi música',mmload:MyMusic.files.length?'Cambiar mis canciones…  (◀ borrar)':'Cargar mis canciones…',mmassign:'Elegir canción de cada nivel…'};
+  const lab={players:'Jugadores',char:'Personaje del Jugador 1',diff:'Dificultad',music:'Música (volumen)',pack:'Estilo de música',sfx:'Efectos de sonido',shake:'Temblor de pantalla',grain:'Filtro celuloide (grano, rayas)',filtro:'Filtro de película',locutor:'Locutor',quality:'Calidad gráfica',controls:'Controles y teclas…',back:'Volver',mymusic:'Usar mi música',mmload:MyMusic.files.length?'Cambiar mis canciones…  (◀ borrar)':'Cargar mis canciones…',mmassign:'Elegir canción de cada nivel…'};
   const val={players:cfg.players===3?'3 · cooperativo':cfg.players===2?'2 · cooperativo':'1',char:{chispa:'Chispa (bombilla)',cerilla:'Cerilla (fósforo)',velita:'Velita (vela)'}[cfg.char],diff:cfg.diff==='facil'?'Fácil (jefes con menos vida)':cfg.diff==='experto'?'Experto (jefes más duros, grado S)':'Normal',pack:cfg.pack!==false?'Jazz real (grabaciones)':'Sintetizada (8 bits jazz)',shake:cfg.shake?'Sí':'No',grain:cfg.grain?'Sí':'No',filtro:{color:'Color',dostiras:'Dos tiras (años 30)',sepia:'Sepia',byn:'Blanco y negro'}[cfg.filtro||'color'],locutor:cfg.locutor===false?'No':'Sí',quality:typeof perfLabel==='function'?perfLabel():'Auto',mymusic:MyMusic.files.length?(cfg.myMusic?`Sí · ${MyMusic.files.length} canciones`:'No (música del juego)'):'Sin canciones cargadas'};
   OP_ROWS.forEach((r,i)=>{const y=100+i*23.4,on=i===OP.sel;if(on)rr(W/2-310,y-12,620,24,8,'rgba(217,164,65,.5)',2);btxt(lab[r],W/2-290,y,17,C.ink,'left',on?800:600);
     if(r==='music')bar(W/2+90,y,cfg.music);else if(r==='sfx')bar(W/2+90,y,cfg.sfx);else if(val[r])btxt('◀ '+val[r]+' ▶',W/2+290,y,17,C.rust,'right',800);});
@@ -581,11 +581,11 @@ function step(dt){clock+=dt;const raw=readInputs(),IN=TR?NOIN:raw;save.time=(sav
   if(TR){TR.t+=dt;if(!TR.done&&TR.t>=TR.dur/2){TR.done=true;TR.fn();}if(TR.t>=TR.dur)TR=null;}
   if(scene==='title')updTitle(dt,IN);else if(scene==='slots')updSlots(dt,IN);else if(scene==='map')updMap(dt,IN);else if(scene==='shop')updShop(dt,IN);
   else if(scene==='level'&&LV)levelUpdate(LV,dt,IN);else if(scene==='equip')updEquip(dt,IN);else if(scene==='mmassign')updMMAssign(dt,IN);else if(scene==='options')updOptions(dt,IN);else if(scene==='controls')updControls(dt,IN);
-  else if(scene==='story')updStory(dt,IN);else if(scene==='credits')updCredits(dt,IN);else if(scene==='logros')updLogros(dt,IN);
+  else if(scene==='story')updStory(dt,IN);else if(scene==='credits')updCredits(dt,IN);else if(scene==='logros')updLogros(dt,IN);else if(scene==='trofeos'&&typeof updTrofeos==='function')updTrofeos(dt,IN);
   if(ACHQ.length)ACHQ[0].t+=dt;}
 function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   if(scene==='title')drawTitle();else if(scene==='slots')drawSlots();else if(scene==='map')drawMap();else if(scene==='shop')drawShop();else if(scene==='level'&&LV)drawLevel(LV);
-  else if(scene==='equip')drawEquip();else if(scene==='mmassign')drawMMAssign();else if(scene==='options')drawOptions();else if(scene==='controls')drawControls();else if(scene==='story')drawStory();else if(scene==='credits')drawCredits();else if(scene==='logros')drawLogros();
+  else if(scene==='equip')drawEquip();else if(scene==='mmassign')drawMMAssign();else if(scene==='options')drawOptions();else if(scene==='controls')drawControls();else if(scene==='story')drawStory();else if(scene==='credits')drawCredits();else if(scene==='logros')drawLogros();else if(scene==='trofeos'&&typeof drawTrofeos==='function')drawTrofeos();
   drawAchToast();filmLayer(clock);if(TR){const h=TR.dur/2,k=TR.t<h?1-TR.t/h:(TR.t-h)/h,r=Math.max(0,k)*620;ctx.fillStyle=C.ink;ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(W/2,H/2,r,0,TAU,true);ctx.fill('evenodd');}
   if(muted)txt('SIN SONIDO (M)',W-20,H-16,12,C.paper,C.ink,'right');}
 function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;try{step(dt);render();}catch(err){console.error(err);}requestAnimationFrame(frame);}
