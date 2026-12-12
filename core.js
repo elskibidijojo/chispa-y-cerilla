@@ -42,7 +42,7 @@ function keyLabel(c){if(!c)return'—';if(KEYLAB[c])return KEYLAB[c];if(c.starts
 function updateLegend(){const el=document.getElementById('legend');if(!el)return;
   const row=(who,k)=>`<div class="row"><span class="who">${who}</span>`+[['left','right','up','down'],['jump'],['shoot'],['dash'],['ex'],['swap'],['lock']].map(g=>`<span>${g.map(a=>`<kbd>${keyLabel(k[a][0])}</kbd>`).join('')} ${g.length>1?'moverse':ACT_NAME[g[0]].split(' · ')[0].toLowerCase()}</span>`).join('')+'</div>';
   el.innerHTML=(cfg.players===3?row('Jugador 1',cfg.keys.t1)+row('Jugador 2',cfg.keys.t2)+row('Jugador 3',cfg.keys.t3):cfg.players===2?row('Jugador 1',cfg.keys.p1)+row('Jugador 2',cfg.keys.p2):row('Controles',cfg.keys.solo)+row('o también',Object.fromEntries(ACTS.map(a=>[a,[cfg.keys.solo[a][1]||cfg.keys.solo[a][0]]]))))+
-    `<div class="row"><span class="who">Menús</span><span><kbd>Enter</kbd> aceptar</span><span><kbd>Esc</kbd> volver · pausa</span><span><kbd>M</kbd> silenciar</span><span>Mando: A saltar · X disparar · B EX · RB dash · Y cambiar · LB fijar</span></div>`;}
+    `<div class="row"><span class="who">Menús</span><span><kbd>Enter</kbd> aceptar</span><span><kbd>Esc</kbd> volver · pausa</span><span><kbd>M</kbd> silenciar</span><span><kbd>Alt</kbd>+<kbd>Enter</kbd> o doble clic: pantalla completa</span><span>Mando: A saltar · X disparar · B EX · RB dash · Y cambiar · LB fijar</span></div>`;}
 
 /* ---------- save slots ---------- */
 const SLOTS=3,slotKey=i=>'chispa-partida-v2-'+i;
